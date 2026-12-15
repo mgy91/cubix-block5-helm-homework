@@ -1,0 +1,6 @@
+apiVersion: v2
+name: cubix-homework
+description: Cubix Block 5 Helm Homework
+type: application
+version: 0.1.0
+appVersion: "springboot4"

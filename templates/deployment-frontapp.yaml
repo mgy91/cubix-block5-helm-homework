@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-frontapp
+  labels:
+    {{- include "frontapp.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "frontapp.labels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "frontapp.labels" . | nindent 8 }}
+    spec:
+      containers:
+        - name: frontapp
+          image: "{{ .Values.frontapp.image.repository }}:{{ .Values.frontapp.image.tag }}"
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: BACK_URL
+              value: "http://{{ .Release.Name }}-backapp:8080"
+            - name: APP_DEFAULT_MESSAGE
+              value: {{ .Values.frontapp.defaultMessage | quote }}
+            {{- if .Values.frontapp.javaOpts }}
+            - name: JAVA_OPTS
+              value: {{ .Values.frontapp.javaOpts | quote }}
+            {{- end }}
+            {{- range $key, $val := .Values.frontapp.extraEnv }}
+            - name: {{ $key }}
+              value: {{ $val | quote }}
+            {{- end }}

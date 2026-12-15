@@ -1,0 +1,21 @@
+replicaCount: 1
+
+frontapp:
+  image:
+    repository: quay.io/drsylent/cubix/block3/homework-frontapp
+    tag: springboot4
+  defaultMessage: "frontapp"
+  javaOpts: ""
+  extraEnv: {}
+
+backapp:
+  image:
+    repository: quay.io/drsylent/cubix/block3/homework-backapp
+    tag: springboot4
+  defaultMessage: "backapp"
+  javaOpts: ""
+  extraEnv: {}
+
+ingress:
+  enabled: false
+  host: ""
